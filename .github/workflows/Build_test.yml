@@ -22,7 +22,7 @@ jobs:
         dotnet-version: 8.0.x
     - name: Restore dependencies
       run: dotnet restore
-      working-directory: ./FootballLeague
+      working-directory: ./Football_League/FootballLeague
     - name: Build 'Football League' app
       run: dotnet build --no-restore
     - name: Run 'Football League' Tests
