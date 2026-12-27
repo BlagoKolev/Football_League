@@ -10,22 +10,37 @@ namespace FootballLeague.Controllers
     public class StatisticController : ControllerBase
     {
         private readonly IStatisticService statistiService;
+        private readonly IDistributedCacheService cache;
 
-        public StatisticController(IStatisticService statistiService)
+        public StatisticController(IStatisticService statistiService, IDistributedCacheService cache)
         {
             this.statistiService = statistiService;
+            this.cache = cache;
         }
 
         [HttpGet]
         [Route("all-leagues")]
         public async Task<IActionResult> GetAllLeagues()
         {
+            ICollection<GetLeagueDto> existingLeagues = null;
+
             try
             {
-                var existingLeagues = await statistiService.GetAllLeagues();
+                var cacheKey = "allLeagues";
+
+                existingLeagues = await this.cache.GetAsync<List<GetLeagueDto>>(cacheKey);
+
+                if (existingLeagues != null && existingLeagues.Count > 0)
+                {
+                    return Ok(existingLeagues);
+                }
+
+                existingLeagues = await statistiService.GetAllLeagues();
+
 
                 if (existingLeagues.Count > 0)
                 {
+                    await this.cache.SetAsync(cacheKey, existingLeagues, TimeSpan.FromMinutes(1));
                     return Ok(existingLeagues);
                 }
                 return NotFound("We don`t have any existing Leagues at this moment. You can try to Create your own League in the League section.");

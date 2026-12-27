@@ -11,11 +11,24 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.8" />
+    <PackageReference Include="StackExchange.Redis" Version="2.13.17" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="6.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\FootballLeague.Data\FootballLeague.Data.csproj" />
   </ItemGroup>
+
+  <!-- Avoid duplicate Content items by removing any implicit Content entries for ClientApp/build,
+       then re-include them explicitly for publish. -->
+
+  <!-- Optional: build the React app during dotnet build (requires Node.js and npm) -->
+  <Target Name="BuildClientApp" BeforeTargets="Build">
+    <Message Importance="high" Text="Building ClientApp (if Node is available)..." />
+    <Exec WorkingDirectory="ClientApp" Command="npm install" ContinueOnError="true" />
+    <Exec WorkingDirectory="ClientApp" Command="npm run build" ContinueOnError="true" />
+  </Target>
 
 </Project>

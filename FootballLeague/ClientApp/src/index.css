@@ -1,0 +1,343 @@
+:root {
+  --accent: #0b8a3e;
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --text: #222;
+  --gold: #ffd97d;
+  --silver: #e6eef8;
+  --bronze: #ffd0b3;
+  --relegation: #ffe6e6;
+}
+
+/* global */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.subtitle {
+  margin: 0;
+  color: #666;
+}
+
+.card {
+  background: var(--card);
+  padding: 1rem; /* use rem for responsive spacing */
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  margin-bottom: 1rem;
+}
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 0.9rem;
+}
+
+/* League list styles (adjusted spacing using rems) */
+.league-list {
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  background: #fff;
+}
+
+.league-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem; /* responsive gap */
+  padding: 0.75rem 1rem; /* vertical + horizontal padding */
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.league-item:hover {
+  background: rgba(11,138,62,0.04);
+  transform: translateY(-2px);
+}
+
+/* football ball icon (emoji) styling */
+.ball-emoji {
+  font-size: 1.25rem;
+  margin-right: 0.5rem;
+  line-height: 1;
+  display: inline-block;
+  width: 1.6rem;
+  text-align: center;
+}
+
+/* keep the league title style */
+.league-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #0b8a3e;
+}
+
+/* Standings table styling - more pronounced colors */
+.standings {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(2, 46, 18, 0.04);
+}
+
+/* Center headings and cells in standings for consistent layout */
+.standings thead th,
+.standings td {
+  text-align: center;
+}
+
+.standings thead th {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 2px solid rgba(0,0,0,0.06);
+  background: linear-gradient(180deg, #0b8a3e, #08662a);
+  font-weight: 700;
+  color: #fff;
+}
+
+.standings td {
+  padding: 0.6rem 0.9rem; /* responsive spacing */
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  vertical-align: middle;
+}
+
+.standings tbody tr:nth-child(odd) {
+  background: rgba(11,138,62,0.02);
+}
+
+.standings tbody tr:hover {
+  background: rgba(11,138,62,0.06);
+}
+
+/* positional column widths */
+.col-pos { width: 3.5rem; }
+.col-team { width: auto; }
+.col-pts { width: 4.5rem; text-align: center; }
+.col-w, .col-d, .col-l, .col-gs, .col-ga { width: 3.5rem; text-align: center; }
+
+.pos-cell {
+  font-weight: 700;
+  color: #444;
+}
+
+/* small badge for points */
+.pts-badge {
+  display: inline-block;
+  background: rgba(11,138,62,0.1);
+  color: var(--accent);
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  min-width: 2rem;
+  text-align: center;
+}
+
+/* podium and relegation coloring */
+/* top 1 */
+.podium-1 {
+  background: linear-gradient(90deg, rgba(255,217,125,0.25), rgba(255,217,125,0.08));
+}
+.podium-1 .pos-cell { color: #b16800; }
+
+/* top 2 */
+.podium-2 {
+  background: linear-gradient(90deg, rgba(230,238,248,0.35), rgba(230,238,248,0.06));
+}
+.podium-2 .pos-cell { color: #1f4f7a; }
+
+/* top 3 */
+.podium-3 {
+  background: linear-gradient(90deg, rgba(255,208,179,0.28), rgba(255,208,179,0.04));
+}
+.podium-3 .pos-cell { color: #8a4500; }
+
+/* relegated (last two) */
+.relegated {
+  background: var(--relegation);
+}
+.relegated .pos-cell { color: #c0392b; }
+.relegated .team-name { color: #c0392b; }
+.relegated .pts-badge { background: rgba(192,57,43,0.08); color: #c0392b; }
+
+/* normal row */
+.normal-row .pts-badge { background: rgba(11,138,62,0.06); color: var(--accent); }
+
+/* team name */
+.team-name {
+  font-weight: 600;
+  color: #222;
+}
+
+/* Fixtures styling */
+.fixtures-list {
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.5rem;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.fixtures-round + .fixtures-round {
+  margin-top: 0.75rem;
+}
+
+.round-header {
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(11,138,62,0.06);
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.fixtures-for-round {
+  list-style: none;
+  padding: 0.25rem 0;
+  margin: 0;
+}
+
+.fixture-item {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px dashed rgba(0,0,0,0.04);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.fixture-item:last-child {
+  border-bottom: none;
+}
+
+.fixture-team {
+  font-weight: 600;
+}
+
+.fixture-vs {
+  color: #666;
+  margin: 0 0.25rem;
+}
+
+/* Round table styling */
+.round-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  background: linear-gradient(180deg, #ffffff, #fcfffc);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(2, 46, 18, 0.04);
+  border: 1px solid rgba(0,0,0,0.08); /* outer border for the whole table */
+}
+
+.round-table thead th {
+  text-align: center; /* center headers */
+  padding: 0.5rem 0.75rem;
+  font-weight: 700;
+  color: #1f4f7a;
+  background: linear-gradient(180deg, rgba(11,138,62,0.04), rgba(11,138,62,0.02));
+  border-bottom: 2px solid rgba(0,0,0,0.04);
+}
+
+/* stronger borders on cells for clearer separation */
+.round-table td,
+.round-table th {
+  border-right: 1px solid rgba(0,0,0,0.06);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  text-align: center; /* center content in all round-table cells */
+}
+
+.round-table tbody td:last-child,
+.round-table thead th:last-child {
+  border-right: none;
+}
+
+.round-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Balanced column widths: home 40% | score 20% | away 40% */
+.team-cell {
+  width: 40%;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem; /* ensure symmetric padding */
+}
+
+.score-cell {
+  width: 20%;
+  text-align: center;
+}
+
+/* center team name cells */
+.team-name-cell {
+  text-align: center;
+  display: block;
+  width: 100%;
+}
+
+/* score visuals */
+.score-badge {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(11,138,62,0.14);
+  color: #0b8a3e;
+  font-weight: 800;
+  min-width: 56px;
+}
+
+/* score placeholder */
+.score-placeholder {
+  color: #999;
+  font-weight: 700;
+}
+
+/* winner / loser / draw styling */
+.winner .team-name-cell { color: #0b8a3e; font-weight: 800; }
+.loser .team-name-cell { color: #8f8f8f; opacity: 0.9; }
+.draw .team-name-cell { color: #444; font-weight: 700; }
+
+/* slight row hover */
+.round-row:hover { background: rgba(11,138,62,0.02); transform: translateY(-1px); }
+
+/* small responsive tweaks */
+@media (max-width: 600px) {
+  .col-w, .col-d, .col-l, .col-gs, .col-ga { display: none; }
+  .col-pts { width: auto; }
+  .league-item { padding: 0.5rem; }
+  .ball-emoji { font-size: 1rem; width: 1.2rem; }
+  .fixtures-list {
+    padding: 0.35rem;
+  }
+  .round-header { font-size: 0.95rem; padding: 0.25rem 0.5rem; }
+  .fixture-item { padding: 0.4rem 0.5rem; font-size: 0.95rem; }
+}
+
+@media (max-width: 640px) {
+  .team-cell { width: 40%; }
+  .score-cell { width: 20%; }
+  .score-badge { min-width: 46px; padding: 0.25rem 0.45rem; }
+}
